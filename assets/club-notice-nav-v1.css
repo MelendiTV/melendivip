@@ -1,0 +1,6 @@
+.mvp-return-bar{max-width:72rem;margin:0 auto;padding:.8rem 1rem;text-align:left}
+.mvp-return{display:inline-block;background:#ffd76b;color:#17130b!important;border:1px solid #b38423;border-radius:.65rem;font:700 1rem/1.3 Arial,sans-serif;text-decoration:none!important;padding:.52rem .8rem}
+.mvp-return:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.mvp-closure-badge,.mvp-closure-panel{display:inline-block;background:#3c1e18;color:#ffe6b0!important;border:1px solid #d48b55;border-radius:.55rem;padding:.24rem .56rem;font:700 .9rem/1.4 Arial,sans-serif;margin:.25rem .12rem}
+.mvp-closure-panel{display:block;margin:0;padding:.85rem 1rem;border-radius:0;text-align:center;font-size:clamp(.95rem,2vw,1.15rem)}
+.club .mvp-closure-badge{max-width:100%}

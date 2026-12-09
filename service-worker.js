@@ -1,8 +1,10 @@
-const CACHE_NAME = "melendi-cache-v5";
+const CACHE_NAME = "melendi-cache-v6";
 
 const urlsToCache = [
   "/",
   "/index.html",
+  "/comparar-clubes-las-vegas.html",
+  "/assets/club-notice-nav-v1.css",
   "/best-strip-clubs-las-vegas.html",
   "/guides.html",
   "/reservation.html",
