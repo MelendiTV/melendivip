@@ -426,13 +426,43 @@
       .reservation-box{padding:22px 18px;}
       h1{font-size:28px;}
     }
+    .confirmation[hidden], .reservation-box[hidden]{display:none!important;}
+    .confirmation:not([hidden]){
+      min-height:calc(100vh - 80px);
+      min-height:calc(100svh - 80px);
+      display:grid;
+      place-items:center;
+      text-align:center;
+    }
+    .confirmation-card{
+      width:min(100%,720px);
+      padding:clamp(26px,7vw,64px);
+      border:1px solid rgba(212,175,55,.45);
+      border-radius:24px;
+      background:radial-gradient(ellipse at top,#2b2312 0%,#0f0f15 65%);
+      box-shadow:0 16px 60px rgba(0,0,0,.45);
+    }
+    .confirmation-icon{
+      display:grid;place-items:center;width:72px;height:72px;margin:0 auto 22px;
+      border:1px solid #d4af37;border-radius:50%;color:#f7db78;font-size:38px;
+    }
+    .confirmation h1{
+      color:#f7db78;font-size:clamp(34px,7vw,56px);line-height:1.12;margin:0 0 14px;
+    }
+    .confirmation h1:focus{outline:none;}
+    .confirmation-lead{font-size:clamp(20px,4vw,28px);font-weight:700;color:#fff;}
+    .confirmation-thanks{margin:10px 0 0;color:#ddd;}
+    .confirmation .back-home{margin-top:26px;}
+    @media (max-width:640px){
+      .confirmation:not([hidden]){min-height:calc(100svh - 48px);}
+    }
   </style>
 <link rel="stylesheet" href="/assets/club-notice-nav-v1.css">
 </head>
 
 <body>
 
-<div class="reservation-box">
+<div class="reservation-box" id="reservationPage">
 
   <div class="lang-switch">
     <button type="button" class="lang-btn active" id="btnEN">EN</button>
@@ -667,6 +697,16 @@
 
 </div>
 
+<main class="confirmation" id="reservationConfirmation" aria-labelledby="confirmationTitle" hidden>
+  <div class="confirmation-card">
+    <div class="confirmation-icon" aria-hidden="true">✓</div>
+    <h1 id="confirmationTitle" tabindex="-1">Payment successful!</h1>
+    <p class="confirmation-lead" id="confirmationLead">Your reservation is complete.</p>
+    <p class="confirmation-thanks" id="confirmationThanks">Thank you for using Melendi VIP Promotions.</p>
+    <a href="index.html" class="back-home" id="confirmationHome">Back to home</a>
+  </div>
+</main>
+
 <script>
   const webhookURL = "https://hook.us2.make.com/iy3l4sthq0wggcrpby9rntfbglfc9ttq";
 
@@ -717,7 +757,10 @@
       paymentNote: '<span>🔐</span><span>Your reservation fee will be processed securely before your reservation request is submitted. Powered by <strong>Authorize.Net</strong>.</span>',
       submitBtn: "Pay & Send Reservation Request",
       submitSending: "Processing payment and sending reservation...",
-      successMessage: "Payment approved. Reservation sent successfully. Your VIP host will contact you shortly.",
+      confirmationTitle: "Payment successful!",
+      confirmationLead: "Your reservation is complete.",
+      confirmationThanks: "Thank you for using Melendi VIP Promotions.",
+      confirmationHome: "Back to home",
       errorMessage: "There was an error processing your payment or sending your reservation. Please try again.",
       paymentError: "Payment was not approved. Please check your card information and try again.",
       cardError: "Please enter a valid card number.",
@@ -761,7 +804,10 @@
       paymentNote: '<span>🔐</span><span>El cargo de reservación será procesado de forma segura antes de enviar tu solicitud. Procesado por <strong>Authorize.Net</strong>.</span>',
       submitBtn: "Pagar y Enviar Reservación",
       submitSending: "Procesando pago y enviando reservación...",
-      successMessage: "Pago aprobado. Reservación enviada con éxito. Tu host VIP te contactará pronto.",
+      confirmationTitle: "¡Tu pago fue exitoso!",
+      confirmationLead: "Tu reserva está hecha.",
+      confirmationThanks: "Gracias por usar Melendi VIP Promotions.",
+      confirmationHome: "Volver al inicio",
       errorMessage: "Hubo un error procesando el pago o enviando tu reservación. Inténtalo otra vez.",
       paymentError: "El pago no fue aprobado. Verifica la información de la tarjeta e inténtalo otra vez.",
       cardError: "Por favor ingresa un número de tarjeta válido.",
@@ -792,6 +838,18 @@
   function showMessage(text, color){
     formMessage.textContent = text || "";
     formMessage.style.color = color || "#fff";
+  }
+
+  function showReservationConfirmation(){
+    const t = translations[currentLang];
+    for (const id of ["confirmationTitle", "confirmationLead", "confirmationThanks", "confirmationHome"]) {
+      document.getElementById(id).textContent = t[id];
+    }
+
+    document.getElementById("reservationPage").hidden = true;
+    document.getElementById("reservationConfirmation").hidden = false;
+    window.scrollTo(0, 0);
+    document.getElementById("confirmationTitle").focus();
   }
 
   function applyLanguage(lang){
@@ -881,7 +939,7 @@
 
     console.log("Authorize.Net response:", data);
 
-    if (data.messages && data.messages.resultCode === "Ok") {
+    if (response.ok && data.messages?.resultCode === "Ok" && String(data.transactionResponse?.responseCode) === "1") {
       return data;
     }
 
@@ -1037,20 +1095,8 @@
 
       await sendReservationToWebhook(reservationData);
 
-      showMessage(t.successMessage, "#00e676");
-
       form.reset();
-      menInput.value = 1;
-      womenInput.value = 0;
-
-      setMinimumDate();
-      updateDeposit();
-      applyLanguage(currentLang);
-
-      window.scrollTo({
-        top: 0,
-        behavior: "smooth"
-      });
+      showReservationConfirmation();
 
     } catch (error) {
       console.error(error);
