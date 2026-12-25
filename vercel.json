@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/lvsc-guide.html",
+      "destination": "/las-vegas-strip-club-guide.html",
+      "permanent": true
+    }
+  ]
+}
