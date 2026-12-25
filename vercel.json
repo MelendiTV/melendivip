@@ -4,6 +4,31 @@
       "source": "/lvsc-guide.html",
       "destination": "/las-vegas-strip-club-guide.html",
       "permanent": true
+    },
+    {
+      "source": "/reembolso.html",
+      "destination": "/refund.html",
+      "permanent": true
+    },
+    {
+      "source": "/vip-services.html",
+      "destination": "/services.html",
+      "permanent": true
+    },
+    {
+      "source": "/how-it-works.html",
+      "destination": "/how.html",
+      "permanent": true
+    },
+    {
+      "source": "/all-clubs.html",
+      "destination": "/clubs.html",
+      "permanent": true
+    },
+    {
+      "source": "/all-guides.html",
+      "destination": "/guides.html",
+      "permanent": true
     }
   ]
 }
